@@ -1,7 +1,16 @@
 # ESP32_CarroWeb 🚗
 
-Carrinho de controle remoto feito com ESP32 (o "Carrito Dioguitos"). É um brinquedo, mas bem divertido:
+Carrinho de controle remoto feito com ESP32 (o "Carrito Dioguitos"). É um carrinho de controle remoto, 
+desenvolvido nas férias de final de ano para divertir crianças:
 a própria ESP32 cria uma rede Wi-Fi e entrega um site para controlar o carrinho pelo celular.
+
+<img height="330" alt="Foto_Frente_CarroESP32" src="https://github.com/user-attachments/assets/0848e6fc-4f82-48a8-b7fa-6ee6028c9c8f" />
+<img height="330" alt="Foto_Lateral_CarroESP32" src="https://github.com/user-attachments/assets/3595b05d-cfa0-400c-981b-58730c59ab9a" />
+<img height="330" alt="Foto_Interna_CarroESP32" src="https://github.com/user-attachments/assets/483379c4-7c30-4fb3-b17c-f4bab7cb6c17" />
+
+## Video do Funcionamento
+
+[video de funcionamento do carro no youtube](https://youtu.be/TRIMNn2uGRE)
 
 ## O que ele faz
 
@@ -10,6 +19,10 @@ a própria ESP32 cria uma rede Wi-Fi e entrega um site para controlar o carrinho
 - Música (tema do Mario no buzzer), farol e efeito rainbow na fita de LED
 - Velocidade pelo potenciômetro ou, se preferir, por um slider no site (0 a 150)
 - Mensagens no display LCD 16x2
+
+<img height="350" alt="Foto_Frente_Ligada_CarroESP32" src="https://github.com/user-attachments/assets/58b972f1-161c-419b-a339-2cd863f13b33" />
+<img height="350" alt="Foto_Tras_Ligada_CarroESP32" src="https://github.com/user-attachments/assets/9682a08b-9f03-4182-9cdd-7aaaa402b82d" />
+
 
 ## Como usar
 
@@ -48,12 +61,5 @@ a própria ESP32 cria uma rede Wi-Fi e entrega um site para controlar o carrinho
 Abra `site/index.html` no navegador para ver o visual e ler o código.
 Sem a ESP32 por perto ele mostra "reconectando…", porque não tem ninguém para responder.
 
-## Mexeu no site?
+<img width="450" alt="Imagem_Site_CarroESP32" src="https://github.com/user-attachments/assets/7d0b4be2-16e9-4779-9249-45b7877664cf" />
 
-Edite os arquivos dentro de `site/` e rode, na pasta do projeto:
-
-```
-python3 tools/gerar_PaginaWeb.py
-```
-
-Isso atualiza o `PaginaWeb.h`. Depois é só enviar o programa para a ESP32 de novo.
