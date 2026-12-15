@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Carrito Dioguitos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Título e indicador de conexão (a bolinha fica verde quando a ESP32 responde) -->
+  <div>
+    <h1>🚗 Carrito Dioguitos</h1>
+    <div class="st"><i id="s"></i><span id="sl">sem conexão</span></div>
+  </div>
+
+  <!-- Controle do carrinho: 4 direções + buzina no meio -->
+  <!-- data-d = direção enviada à ESP32: F (frente), B (trás), L (esquerda), R (direita) -->
+  <div class="card">
+    <div class="pad">
+      <button data-d="F" style="grid-area:1/2">▲</button>
+      <button data-d="L" style="grid-area:2/1">⟲</button>
+      <button class="c" id="hn" aria-label="Buzina">📣</button>
+      <button data-d="R" style="grid-area:2/3">⟳</button>
+      <button data-d="B" style="grid-area:3/2">▼</button>
+    </div>
+  </div>
+
+  <!-- Interruptores liga/desliga + velocidade -->
+  <!-- data-k = nome do comando enviado à ESP32 -->
+  <div class="card row">
+    <button class="t" data-k="mus">🎵 Música<b></b></button>
+    <button class="t" data-k="rai">🌈 Rainbow<b></b></button>
+    <button class="t" data-k="far">💡 Farol<b></b></button>
+    <button class="t" data-k="vel">⚡ Velocidade<b></b></button>
+
+    <!-- Slider de 0 a 150: só funciona com o interruptor de Velocidade ligado -->
+    <div class="vl off" id="sc">
+      <label><span>Nível</span><output id="sv">0</output></label>
+      <input type="range" id="sr" min="0" max="150" value="0" disabled>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

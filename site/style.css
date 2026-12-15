@@ -1,0 +1,202 @@
+/* ===== Carrito Dioguitos - visual do site ===== */
+
+/* Cores principais do tema azul */
+:root {
+  --bg: #050b1f;   /* fundo escuro */
+  --a: #3b82f6;    /* azul */
+  --b: #22d3ee;    /* ciano (brilho) */
+}
+
+/* Regras gerais: sem seleção de texto e sem o flash azul ao tocar no celular */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Página: tudo centralizado na vertical, com fundo em degradê */
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px 16px;
+  background: radial-gradient(circle at 50% -10%, #1d3a8a, var(--bg) 62%);
+  color: #e6efff;
+  font: 600 16px system-ui, sans-serif;
+}
+
+/* Título com texto em degradê */
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: .5px;
+  text-align: center;
+  background: linear-gradient(90deg, var(--b), var(--a));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Indicador de conexão (bolinha + texto) */
+.st {
+  font-size: .75rem;
+  opacity: .7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.st i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: .3s;
+}
+.st i.on {                       /* conectado: bolinha verde brilhando */
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* Cartão de vidro que envolve cada grupo de botões */
+.card {
+  width: min(92vw, 380px);
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(20, 40, 100, .35);
+  border: 1px solid rgba(96, 165, 250, .25);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 40px rgba(0, 20, 80, .5);
+}
+
+/* Controle direcional: grade 3x3 (as setas ocupam as posições pelo grid-area do HTML) */
+.pad {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 10px;
+  aspect-ratio: 1;
+  margin: auto;
+  width: 100%;
+  max-width: 300px;
+}
+.pad button {
+  font-size: clamp(1.6rem, 8vw, 2.2rem);
+}
+
+/* Botão da buzina, redondo, no centro do controle */
+.pad .c {
+  grid-area: 2 / 2;
+  border-radius: 50%;
+  font-size: clamp(1.3rem, 7vw, 1.8rem);
+  background: linear-gradient(145deg, #0ea5e9, #1d4ed8);
+}
+
+/* Botões em geral */
+button {
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #2563eb, #1e40af);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, .4), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .08s, box-shadow .15s, filter .15s;
+  touch-action: none;
+}
+
+/* Botão apertado (.p = apertado pelo teclado ou por toque): afunda e brilha */
+button:active,
+button.p {
+  transform: scale(.93);
+  filter: brightness(1.3);
+  box-shadow: 0 0 24px var(--b), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+
+/* Linha de interruptores: 2 colunas */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Interruptor liga/desliga (.t) */
+.t {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  font-size: .95rem;
+  touch-action: manipulation;
+  background: rgba(30, 64, 175, .35);
+  box-shadow: none;
+  border: 1px solid rgba(96, 165, 250, .3);
+}
+
+/* A "chavinha" dentro do interruptor */
+.t b {
+  width: 42px;
+  height: 24px;
+  border-radius: 12px;
+  background: #334155;
+  position: relative;
+  transition: .25s;
+}
+.t b:after {                     /* a bolinha branca que desliza */
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: .25s;
+}
+
+/* Interruptor ligado (.on): borda ciano, chavinha azul e bolinha à direita */
+.t.on {
+  border-color: var(--b);
+}
+.t.on b {
+  background: linear-gradient(90deg, var(--a), var(--b));
+}
+.t.on b:after {
+  left: 21px;
+}
+.t:active {
+  transform: scale(.97);
+}
+
+/* Slider de velocidade (ocupa a linha inteira; fica apagado quando desligado) */
+.vl {
+  grid-column: 1 / -1;
+  padding: 4px 4px 0;
+  transition: .25s;
+}
+.vl.off {
+  opacity: .4;
+}
+.vl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: .9rem;
+  margin-bottom: 6px;
+}
+.vl input {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--b);
+}
+
+/* Telas bem estreitas: interruptores em 1 coluna */
+@media (max-width: 340px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
