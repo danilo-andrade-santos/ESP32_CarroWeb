@@ -31,8 +31,6 @@ a própria ESP32 cria uma rede Wi-Fi e entrega um site para controlar o carrinho
 3. No celular, conecte na rede Wi-Fi **Carrito Dioguitos** (senha `12345678`).
 4. Abra `http://192.168.4.1` no navegador.
 
-> Troque a senha do Wi-Fi em `CarritoWeb.h` se for usar fora de casa.
-
 ## Pinos
 
 | Peça | Pino |
